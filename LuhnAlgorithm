@@ -1,0 +1,28 @@
+import java.util.Scanner;
+public class Luhn {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter card number: ");
+        long number = sc.nextLong();
+        int sum = 0;
+        int position = 1;
+        while (number > 0) {
+            int digit = (int)(number % 10);
+            if (position % 2 == 0) {
+                digit = digit * 2;
+                if (digit > 9) {
+                    digit = digit - 9;
+                }
+            }
+            sum = sum + digit;
+            number = number / 10;
+            position++;
+        }
+        if (sum % 10 == 0) {
+            System.out.println("Valid Card Number");
+        } else {
+            System.out.println("Invalid Card Number");
+        }
+        sc.close();
+    }
+}
